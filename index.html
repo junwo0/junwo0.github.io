@@ -3,164 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JUNWOO KIM — Backend · IT Systems</title>
+<title>JUNWOO KIM, 백엔드 개발자</title>
+<meta name="description" content="백엔드 개발자 JUNWOO KIM의 포트폴리오. OMS, WMS, 풀필먼트 도메인의 백엔드를 개발하고, 직접 만든 프로젝트를 모아 둡니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0f17;--bg2:#0f1626;--card:#141b2b;--line:#232c40;
-    --fg:#e8eef7;--mut:#93a1b8;--acc:#5aa2ff;--acc2:#7c5cff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);
-       color:var(--fg);line-height:1.65;overflow-x:hidden}
-  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
-  a{color:inherit}
+/* Hallmark · shape: Index-First · genre: modern-minimal · theme: Cobalt (deal 3/3, seed backend-developer-personal-portfolio-4007·e42d6d91·2026-12-05·r0) · redesign: full
+ * hero: Index · nav: slab · footer: colophon block · imagery: none · signature: the eight projects as a ruled index on the first screen
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · draw: a173c7 · job: hire · v2.0.0
+ * hero-review: folded into the finish review, the page was built in one pass · finish-review: subagent · 8 findings · 6 resolved 2 answered (the side projects are the owner's facts; the three plain heads are the owner's kept words) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a developer index could be anyone's; the first screen carries the eight real project names and the OMS, WMS line instead of a tagline */
+/* Hallmark · reworded "JUNWOO KIM" to "안녕하세요, 백엔드 개발자 JUNWOO KIM입니다." · the owner asked for the role in the head; the name stays in it and in the wordmark */
+/* Hallmark · reworded "소개" to "IT 인프라에서 백엔드 개발로 왔습니다." · 54 names the category label; the head now says the career move */
+/* Hallmark · reworded "AMS — 자산관리시스템" to "AMS 자산관리시스템" · 19 names the dash */
+/* Hallmark · reworded "WMS — 창고관리 시스템" to "WMS 창고관리 시스템" · 19 names the dash */
+/* Hallmark · reworded "MMS — 매뉴얼 문서 서버" to "MMS 매뉴얼 문서 서버" · 19 names the dash */
+/* Hallmark · dropped .reveal script · Cobalt keeps the page still and gate 62 named its hidden-at-rest state */
+@import url("./tokens.css");
+@import url("./base.css");
 
-  /* hero */
-  .hero{position:relative;padding:110px 0 90px;text-align:center;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
-    background:radial-gradient(900px 400px at 50% -10%,rgba(124,92,255,.28),transparent 60%),
-               radial-gradient(700px 400px at 80% 10%,rgba(90,162,255,.22),transparent 55%)}
-  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 26px;
-    background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;
-    justify-content:center;font-size:42px;font-weight:800;color:#fff;
-    box-shadow:0 12px 40px rgba(124,92,255,.35);animation:float 4s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-10px)}}
-  .hero h1{font-size:46px;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#b9c6dc);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .hero .role{margin-top:10px;font-size:18px;font-weight:600;
-    background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
-    background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p{color:var(--mut);max-width:560px;margin:20px auto 0}
-  .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{text-decoration:none;padding:11px 22px;border-radius:10px;font-weight:600;font-size:14px;
-    border:1px solid var(--line);background:#1a2234;transition:.18s}
-  .btn:hover{transform:translateY(-2px);border-color:var(--acc)}
-  .btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff}
+body { line-height: 1.65; word-break: keep-all; }
+h1, h2 { line-height: 1.15; }
+h3 { font-weight: 500; }
+code { font-family: var(--font-outlier); font-size: 0.92em; }
+ul, dl, dd { margin: 0; padding: 0; list-style: none; }
+a { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--color-accent); }
+.repo { white-space: nowrap; }
+.repo:active { color: var(--color-accent-deep); }
 
-  section{padding:64px 0}
-  .tag-h{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--acc);text-transform:uppercase}
-  h2{font-size:28px;margin:8px 0 28px;letter-spacing:-.5px}
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
 
-  .skills{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:24px;
-    font-size:14px;color:var(--fg);transition:.18s}
-  .chip:hover{border-color:var(--acc);color:var(--acc)}
+.cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.label { font: 500 var(--text-sm)/1.4 var(--font-display); color: var(--color-muted); }
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .proj{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
-    border-radius:16px;padding:26px;transition:.2s;position:relative;overflow:hidden}
-  .proj::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:0;transition:.2s}
-  .proj:hover{transform:translateY(-6px);border-color:#31405e}
-  .proj:hover::after{opacity:1}
-  .proj .ic{font-size:26px;margin-bottom:12px}
-  .proj h3{font-size:18px;margin-bottom:8px}
-  .proj p{color:var(--mut);font-size:14px}
-  .proj .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
-  .proj .meta span{font-size:12px;color:var(--acc);background:rgba(90,162,255,.1);
-    padding:3px 10px;border-radius:12px}
-  .proj a.link{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+/* nav: a graphite slab, the wordmark and two destinations */
+.slab { background: var(--color-graphite); color: var(--color-graphite-ink); }
+.slab :focus-visible { outline-color: var(--color-accent-2); }
+.slab__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; font: 600 var(--text-lg)/1 var(--font-display); text-decoration: none; }
+.wordmark__mark { display: grid; place-items: center; width: 36px; height: 36px; border: var(--rule-hair) solid var(--color-graphite-muted); border-radius: var(--radius-input); font-size: var(--text-sm); }
+.slab nav { display: flex; gap: var(--space-lg); }
+.slab nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration-color: transparent; }
+.slab nav a:hover { text-decoration-color: var(--color-accent-2); }
+.slab nav a:active { color: var(--color-accent-2); }
 
-  footer{text-align:center;padding:50px 0 40px;border-top:1px solid var(--line);color:var(--mut)}
-  footer .fl{display:flex;gap:16px;justify-content:center;margin-bottom:16px}
-  footer a{text-decoration:none;color:var(--fg);font-weight:600;font-size:14px}
-  footer a:hover{color:var(--acc)}
-  footer small{font-size:12px}
+/* keys */
+.key { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-key-face); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); white-space: nowrap; text-decoration: none; box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.key:hover { transform: translateY(-1px); }
+.key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }
+.key--primary:active { background: var(--color-accent-deep); }
 
-  .reveal{opacity:0;transform:translateY(24px);transition:.6s}
-  .reveal.in{opacity:1;transform:none}
+/* hero: the index is the visual */
+.hero { padding-top: var(--space-2xl); }
+.hero__head { align-items: end; }
+.hero h1 { grid-column: 1 / span 7; max-width: none; font-size: var(--text-display-s); }
+.hero__side { grid-column: 8 / span 5; display: grid; gap: var(--space-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+.index { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }
+.index th { padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); text-align: left; font: 500 var(--text-sm)/1.4 var(--font-display); color: var(--color-muted); white-space: nowrap; }
+.index td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.index td:first-child { width: 30%; font: 500 var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
+.index tbody tr { position: relative; }
+.index tbody tr:hover, .index tbody tr:focus-within { background: var(--color-accent-wash); }
+.index td:first-child a { text-decoration-color: transparent; }
+.index td:first-child a::after { content: ""; position: absolute; inset: 0; }
+.index td:first-child a:focus-visible { outline: 0; }
+.index td:first-child a:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.repo { white-space: nowrap; }
+.repo:active { color: var(--color-accent-deep); }
+.index td:first-child a:active { color: var(--color-accent-deep); }
+.index td:nth-child(2) { width: 36%; }
+.index td:last-child, .index th:last-child { padding-right: 0; }
+
+/* sections */
+.about { padding-top: var(--section-gap); }
+.about__head { align-items: end; row-gap: var(--space-lg); }
+.about h2 { grid-column: 1 / span 7; }
+.about .lead { grid-column: 8 / span 5; color: var(--color-ink-2); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-2xl); }
+.trio > div { padding-inline: var(--space-xl); border-left: var(--rule-hair) solid var(--color-rule-2); }
+.trio > div:first-child { padding-left: 0; border-left: 0; }
+.trio > div:last-child { padding-right: 0; }
+.trio dd { margin-top: var(--space-sm); font-size: var(--text-title); line-height: 1.5; }
+
+.ruled { margin-top: var(--section-gap-s); }
+.ruled > .container > :first-child { max-width: none; padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
+
+.projects__list { margin-top: var(--space-2xl); }
+.proj { align-items: start; padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.proj:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.proj h3 { grid-column: 1 / span 4; }
+.proj__body { grid-column: 5 / span 8; display: grid; gap: var(--space-md); }
+.proj__body p { max-width: 60ch; font-size: var(--text-lead); line-height: 1.55; }
+
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.tags li { padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper); font-size: var(--text-sm); line-height: 1.2; color: var(--color-ink-2); }
+.tags--lg li { font-size: var(--text-md); color: var(--color-ink); }
+
+.side { padding-top: var(--section-gap); }
+.pair { row-gap: var(--gap-columns); align-items: start; margin-top: var(--space-2xl); }
+.panel { display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-key-face); box-shadow: var(--shadow-card); }
+.panel--wide { grid-column: span 7; }
+.panel--narrow { grid-column: span 5; }
+.panel p { color: var(--color-ink-2); }
+.panel--graphite { border-color: var(--color-graphite); background: var(--color-graphite); color: var(--color-graphite-ink); }
+.panel--graphite p, .panel--graphite .label { color: var(--color-graphite-muted); }
+.panel--graphite .facts > div { border-top-color: var(--color-graphite-glyph-2); }
+.facts { display: grid; grid-template-columns: minmax(5em, auto) minmax(0, 1fr); }
+.facts > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--space-lg); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+
+.stack__in { row-gap: var(--space-xl); }
+.stack h2 { grid-column: 1 / span 4; }
+.stack__rows { grid-column: 5 / span 8; }
+.stack__rows > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.stack__rows > div:first-child { padding-top: 0; }
+.stack__rows dt { font: 500 var(--text-lg)/1.3 var(--font-display); }
+
+/* footer: a colophon block */
+.foot { margin-top: var(--section-gap-l); padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper-2); }
+.foot__in { row-gap: var(--space-xl); align-items: end; }
+.foot__mark { grid-column: 1 / span 6; font: 600 var(--text-display-s)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+.foot__colophon { grid-column: 8 / span 5; display: grid; gap: var(--space-md); }
+.foot__colophon p { max-width: none; color: var(--color-ink-2); }
+.foot__colophon a { white-space: nowrap; }
+
+@supports (corner-shape: bevel) {
+  .panel { border-radius: var(--cut-l) 4px; corner-shape: bevel round bevel round; }
+  .tags li, .wordmark__mark { border-radius: var(--cut) 2px; corner-shape: bevel round bevel round; }
+}
+
+@media (max-width: 60rem) {
+  .hero { padding-top: var(--space-xl); }
+  .hero h1, .hero__side, .about h2, .about .lead, .proj h3, .proj__body, .panel--wide, .panel--narrow, .stack h2, .stack__rows, .foot__mark, .foot__colophon { grid-column: 1 / -1; }
+  .hero__side { margin-top: var(--space-lg); }
+  .index { margin-top: var(--space-xl); }
+  .index thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .index tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .index td, .index td:first-child, .index td:nth-child(2) { width: auto; padding: 0; border: 0; }
+  .index td:nth-child(2) { grid-area: 2 / 1; }
+  .index td:nth-child(3) { grid-area: 1 / 2; text-align: right; }
+  .index td:nth-child(4) { grid-area: 2 / 2; text-align: right; }
+  .trio { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-xl); }
+  .trio > div { padding: var(--space-lg) 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+  .trio > div:first-child { border-top: 0; padding-top: 0; }
+  .proj { row-gap: var(--space-sm); }
+  .panel { padding: var(--space-lg); }
+  .stack__rows > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); }
+  .foot { padding-block: var(--space-2xl) var(--space-xl); }
+}
+@media (prefers-reduced-motion: reduce) { .key { transition: none; } .key:hover, .key:active { transform: none; } }
 </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="avatar">JW</div>
-      <h1>JUNWOO KIM</h1>
-      <div class="role">Backend &middot; IT Systems Engineer</div>
-      <p>물류 &middot; e-커머스 도메인의 백엔드와 IT 시스템을 설계하고 운영합니다. 안정적인 데이터 파이프라인과 반복 업무 자동화에 관심이 많습니다.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/junwo0" target="_blank" rel="noopener">GitHub 방문</a>
-        <a class="btn" href="#projects">프로젝트 보기</a>
-      </div>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="slab">
+    <div class="container slab__in">
+      <a class="wordmark" href="#top" aria-label="JUNWOO KIM, 처음으로"><span class="wordmark__mark" aria-hidden="true">JW</span>JUNWOO KIM</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="https://github.com/junwo0" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
   </header>
 
-  <section class="wrap reveal">
-    <div class="tag-h">About</div>
-    <h2>소개</h2>
-    <p style="color:var(--mut);max-width:680px">
-      제조 실행 시스템(MES)과 창고 관리 시스템(WMS) 등 현장 중심의 IT 시스템을 다뤄왔습니다.
-      데이터가 흐르는 구조를 설계하고, 사람이 반복하던 일을 스크립트와 자동화로 줄이는 것을 즐깁니다.
-      작은 유틸부터 운영 시스템까지, "돌아가게" 만드는 것에서 "잘 돌아가게" 만드는 것으로.
-    </p>
-  </section>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="cols hero__head">
+          <h1>안녕하세요, 백엔드 개발자 JUNWOO KIM입니다.</h1>
+          <div class="hero__side">
+            <p class="lead">지금은 OMS, WMS, 풀필먼트 쪽 백엔드를 개발하고 있습니다.</p>
+            <div class="actions">
+              <a class="key key--primary" href="https://github.com/junwo0" target="_blank" rel="noopener">GitHub 프로필 열기</a>
+              <a class="key" href="#projects">프로젝트 보기</a>
+            </div>
+          </div>
+        </div>
 
-  <section class="wrap reveal">
-    <div class="tag-h">Skills</div>
-    <h2>기술 스택</h2>
-    <div class="skills">
-      <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span>
-      <span class="chip">Backend / API</span><span class="chip">MES</span><span class="chip">WMS</span>
-      <span class="chip">MSSQL</span><span class="chip">Database 설계</span><span class="chip">Automation</span>
-      <span class="chip">IT Infra</span><span class="chip">Git / GitHub</span>
-    </div>
-  </section>
+        <table class="index">
+          <caption class="visually-hidden">만든 것 여덟 가지</caption>
+          <thead>
+            <tr><th scope="col">이름</th><th scope="col">하는 일</th><th scope="col">주요 스택</th><th scope="col">구분</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#p-ams">AMS</a></td><td>자산관리시스템</td><td>Python, Flask</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-wms">WMS</a></td><td>창고관리 시스템</td><td>PHP, MSSQL</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-mms">MMS</a></td><td>매뉴얼 문서 서버</td><td>Python, FastAPI</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-netdiag">네트워크 장애 진단 도구</a></td><td>회선 불통 원인을 좁히는 진단 스크립트</td><td>PowerShell</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-sutda">웹 섯다 게임</a></td><td>내부망 멀티플레이 섯다</td><td>Python, WebSocket</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-netsetman">netsetman-clone</a></td><td>네트워크 설정 유틸리티 클론</td><td>Desktop</td><td>프로젝트</td></tr>
+            <tr><td><a href="#p-coinbot">코인봇</a></td><td>변동성 돌파 모의매매 봇</td><td>Python</td><td>사이드</td></tr>
+            <tr><td><a href="#p-assistant">개인 AI 비서 자동화</a></td><td>텔레그램 비서로 반복 업무 자동화</td><td>OpenClaw</td><td>사이드</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section class="wrap reveal" id="projects">
-    <div class="tag-h">Portfolio</div>
-    <h2>프로젝트</h2>
-    <div class="grid">
-      <div class="proj">
-        <div class="ic">📦</div>
-        <h3>AMS — 자산관리시스템</h3>
-        <p>유형·무형 자산의 등록·추적·감가상각·실사를 한 곳에서 관리하는 웹 애플리케이션. 엑셀 연동 리포트와 대시보드 차트 제공.</p>
-        <div class="meta"><span>Python</span><span>Flask</span><span>MSSQL</span><span>Chart.js</span></div>
+    <section class="about">
+      <div class="container">
+        <div class="cols about__head">
+          <h2>IT 인프라에서 백엔드 개발로 왔습니다.</h2>
+          <p class="lead">작은 유틸부터 운영 시스템까지, “돌아가게” 만드는 것에서 “잘 돌아가게” 만드는 것으로.</p>
+        </div>
+        <dl class="trio">
+          <div><dt class="label">이전</dt><dd>IT 인프라와 사내 IT 시스템을 다뤘습니다. MES, WMS, 네트워크.</dd></div>
+          <div><dt class="label">지금</dt><dd>OMS, WMS, 풀필먼트 도메인의 백엔드 시스템을 만듭니다.</dd></div>
+          <div><dt class="label">즐기는 일</dt><dd>데이터가 흐르는 구조를 설계하고, 사람이 반복하던 일을 스크립트와 자동화로 줄입니다.</dd></div>
+        </dl>
       </div>
-      <div class="proj">
-        <div class="ic">🏭</div>
-        <h3>WMS — 창고관리 시스템</h3>
-        <p>입고·재고·출고 전 과정을 다루는 물류 창고관리 시스템. 현장 운영 요구를 반영한 재고 흐름 설계.</p>
-        <div class="meta"><span>PHP</span><span>MSSQL</span><span>WMS</span></div>
-      </div>
-      <div class="proj">
-        <div class="ic">📄</div>
-        <h3>MMS — 매뉴얼 문서 서버</h3>
-        <p>장비·생산 매뉴얼 PDF를 브라우저에서 바로 열람하는 경량 문서 서버. 폴더 구조 기반 자동 목록화.</p>
-        <div class="meta"><span>Python</span><span>FastAPI</span><span>PDF</span></div>
-      </div>
-      <div class="proj">
-        <div class="ic">🛠️</div>
-        <h3>네트워크 장애 진단 도구</h3>
-        <p>사내 회선 인터넷 불통 원인을 단계별로 좁히는 진단 스크립트. 라우팅·바인딩·VLAN·패킷 캡처까지 자동 점검.</p>
-        <div class="meta"><span>PowerShell</span><span>Network</span><span>진단 자동화</span></div>
-      </div>
-      <div class="proj">
-        <div class="ic">🃏</div>
-        <h3>웹 섯다 게임</h3>
-        <p>엑셀 테마의 웹 기반 섯다 게임. 내부망 최대 5인 멀티플레이를 Python 표준 라이브러리만으로 구현.</p>
-        <div class="meta"><span>Python</span><span>WebSocket</span><span>Multiplayer</span></div>
-      </div>
-      <div class="proj">
-        <div class="ic">🌐</div>
-        <h3>netsetman-clone</h3>
-        <p>환경별 IP/네트워크 프로필을 빠르게 전환하는 네트워크 설정 유틸리티 클론.</p>
-        <div class="meta"><span>Desktop</span><span>Network</span></div>
-        <a class="link" href="https://github.com/junwo0/netsetman-clone" target="_blank" rel="noopener">GitHub →</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="fl">
-      <a href="https://github.com/junwo0" target="_blank" rel="noopener">GitHub</a>
+    <section class="projects ruled" id="projects">
+      <div class="container">
+        <h2>프로젝트</h2>
+        <div class="projects__list">
+          <article class="cols proj" id="p-ams">
+            <h3>AMS 자산관리시스템</h3>
+            <div class="proj__body"><p>유형·무형 자산의 등록·추적·감가상각·실사를 한 곳에서 관리하는 웹 애플리케이션. 엑셀 연동 리포트와 대시보드 차트 제공.</p>  <ul class="tags"><li>Python</li><li>Flask</li><li>MSSQL</li><li>Chart.js</li></ul>
+            </div>
+          </article>
+          <article class="cols proj" id="p-wms">
+            <h3>WMS 창고관리 시스템</h3>
+            <div class="proj__body"><p>입고·재고·출고 전 과정을 다루는 물류 창고관리 시스템. 현장 운영 요구를 반영한 재고 흐름 설계.</p>  <ul class="tags"><li>PHP</li><li>MSSQL</li><li>WMS</li></ul>
+            </div>
+          </article>
+          <article class="cols proj" id="p-mms">
+            <h3>MMS 매뉴얼 문서 서버</h3>
+            <div class="proj__body"><p>장비·생산 매뉴얼 PDF를 브라우저에서 바로 열람하는 경량 문서 서버. 폴더 구조 기반 자동 목록화.</p>  <ul class="tags"><li>Python</li><li>FastAPI</li><li>PDF</li></ul>
+            </div>
+          </article>
+          <article class="cols proj" id="p-netdiag">
+            <h3>네트워크 장애 진단 도구</h3>
+            <div class="proj__body"><p>사내 회선 인터넷 불통 원인을 단계별로 좁히는 진단 스크립트. 라우팅·바인딩·VLAN·패킷 캡처까지 자동 점검.</p>  <ul class="tags"><li>PowerShell</li><li>Network</li><li>진단 자동화</li></ul>
+            </div>
+          </article>
+          <article class="cols proj" id="p-sutda">
+            <h3>웹 섯다 게임</h3>
+            <div class="proj__body"><p>엑셀 테마의 웹 기반 섯다 게임. 내부망 최대 5인 멀티플레이를 Python 표준 라이브러리만으로 구현.</p>  <ul class="tags"><li>Python</li><li>WebSocket</li><li>Multiplayer</li></ul>
+            </div>
+          </article>
+          <article class="cols proj" id="p-netsetman">
+            <h3>netsetman-clone</h3>
+            <div class="proj__body">
+              <p>환경별 IP/네트워크 프로필을 빠르게 전환하는 네트워크 설정 유틸리티 클론.</p>
+              <p>GitHub 저장소 <a class="repo" href="https://github.com/junwo0/netsetman-clone" target="_blank" rel="noopener"><code>junwo0/netsetman-clone</code></a></p>
+              <ul class="tags"><li>Desktop</li><li>Network</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="container">
+        <h2>사이드 프로젝트</h2>
+        <div class="cols pair">
+          <article class="panel panel--wide panel--graphite" id="p-coinbot">
+            <h3>코인봇</h3>
+            <p>변동성 돌파 전략을 모의매매로 돌리는 봇입니다. 실거래는 하지 않습니다.</p>
+            <dl class="facts">
+              <div><dt class="label">데이터</dt><dd>업비트 공개 API</dd></div>
+              <div><dt class="label">전략</dt><dd>변동성 돌파 + MA5 필터</dd></div>
+              <div><dt class="label">검증</dt><dd>2년 백테스트, 수수료와 슬리피지 포함</dd></div>
+              <div><dt class="label">알림</dt><dd>텔레그램</dd></div>
+              <div><dt class="label">언어</dt><dd>Python</dd></div>
+            </dl>
+          </article>
+          <article class="panel panel--narrow" id="p-assistant">
+            <h3>개인 AI 비서 자동화</h3>
+            <p>반복 업무를 텔레그램 비서에게 맡깁니다.</p>
+            <dl class="facts">
+              <div><dt class="label">기반</dt><dd>OpenClaw</dd></div>
+              <div><dt class="label">채널</dt><dd>텔레그램</dd></div>
+              <div><dt class="label">맡기는 일</dt><dd>일정, 리마인더, 브리핑</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack ruled">
+      <div class="container">
+        <div class="cols stack__in">
+          <h2>기술 스택</h2>
+          <dl class="stack__rows">
+            <div><dt>언어</dt><dd><ul class="tags tags--lg"><li>Java</li><li>JavaScript</li><li>Python</li></ul></dd></div>
+            <div><dt>백엔드</dt><dd><ul class="tags tags--lg"><li>Backend / API</li><li>Database 설계</li><li>MSSQL</li><li>AWS</li></ul></dd></div>
+            <div><dt>도메인</dt><dd><ul class="tags tags--lg"><li>OMS</li><li>WMS</li><li>Fulfillment</li><li>MES</li></ul></dd></div>
+            <div><dt>운영</dt><dd><ul class="tags tags--lg"><li>Automation</li><li>IT Infra</li><li>Git / GitHub</li></ul></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container cols foot__in">
+      <p class="foot__mark">JUNWOO KIM</p>
+      <div class="foot__colophon">
+        <p>백엔드 개발자 JUNWOO KIM의 포트폴리오입니다. 코드는 <a href="https://github.com/junwo0" target="_blank" rel="noopener">GitHub <code>github.com/junwo0</code></a>에 있습니다.</p>
+        <p>&copy; 2026 JUNWOO KIM. Built with GitHub Pages.</p>
+      </div>
     </div>
-    <small>&copy; 2026 JUNWOO KIM &middot; Built with GitHub Pages</small>
   </footer>
-
-  <script>
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  </script>
 </body>
 </html>
